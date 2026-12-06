@@ -1,0 +1,8 @@
+schema: superpowers-bridge
+
+context: |
+  Idioma: pt-BR. Preserve os cabeçalhos estruturais do OpenSpec e SHALL/MUST em inglês.
+  O dsh-karval é um Web Starter modular com agente integrado via DSH e Cordis.
+  O shell fornece a experiência comum; o domínio possui dados, regras e autorização.
+  Genealogia e mesa de mercado são domínios de referência para verificar a composição.
+  Consulte docs/architecture/skeleton.md e docs/README.md para decisões e navegação.
