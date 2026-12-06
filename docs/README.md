@@ -7,6 +7,7 @@
 | [Configuração OpenSpec](../openspec/config.yaml) | Contexto e schema do projeto. |
 | [`openspec/specs/`](../openspec/specs/) | Especificações principais por capacidade. Em branco no bootstrap; passam a registrar contratos vigentes à medida que as mudanças são verificadas e promovidas pelo fluxo autorizado. |
 | `openspec/changes/<nome>/` | Mudanças propostas: requisitos e cenários em specs delta, decisões em `design.md`, tarefas canônicas em `tasks.md` e seus contratos em `plan.md`, conforme o schema efetivo. |
+| `openspec/changes/archive/` | Histórico de mudanças arquivadas pelo fluxo OpenSpec. O arquivamento tem autorização própria. |
 | [Contribuição](../CONTRIBUTING.md) | Fluxo de issue, commit, PR, revisão e merge. |
 
 ## Como escrever uma mudança

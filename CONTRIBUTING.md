@@ -12,6 +12,8 @@ Crie uma branch curta e descritiva a partir de `main`, por exemplo `docs/archite
 
 Cada commit deve ter um propósito verificável. Faça TDD para mudanças de comportamento; para documentação pura, revise conteúdo, links e exemplos. O [guia documental](docs/README.md) indica quando abrir uma mudança OpenSpec.
 
+Antes do push, confira `git status --short --untracked-files=all` e `git diff --cached --check`: inclua todos os arquivos necessários à entrega, inclusive marcadores de diretórios, e mantenha fora os arquivos locais ou alheios à mudança.
+
 ## 3. PR obrigatório
 
 Toda mudança que entra em `main` passa por um pull request, inclusive documentação. O [modelo de PR](.github/pull_request_template.md) pede contexto, escopo, critérios de aceite, evidências no candidato e pendências. Use draft quando o candidato ainda não estiver pronto. Relacione a mudança OpenSpec ou a issue quando existir.
