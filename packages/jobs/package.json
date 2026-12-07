@@ -1,0 +1,7 @@
+{
+  "name": "@dsh-karval/jobs",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": { "@dsh-karval/persistence": "workspace:*" }
+}

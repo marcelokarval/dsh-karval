@@ -1,0 +1,10 @@
+{
+  "name": "@dsh-karval/identity",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@dsh-karval/persistence": "workspace:*",
+    "better-auth": "1.7.29"
+  }
+}

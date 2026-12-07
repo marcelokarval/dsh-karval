@@ -1,0 +1,28 @@
+{
+  "observedOn": "2026-12-07",
+  "referenceCommit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+  "node": { "observed": "24.23.0", "requiredByLauncher": "^24.22.3 || >=26.13.1" },
+  "pnpm": "12.3.4",
+  "lockfileSha256": "c0b206b4ea4a164a846a3dfd5955c1cf77e14675fee4b89edbb4bb833c9f66eb",
+  "packages": {
+    "@deepseek-ai/dsh": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-sdk-client": "0.2.3-alpha.3",
+    "@deepseek-ai/cordis": "4.2.0-alpha.2",
+    "@deepseek-ai/dsh-llm": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-tools": "0.2.3-alpha.3"
+  },
+  "qualification": {
+    "profile": "sdk-minimal",
+    "patch": "tooling/dsh-qualification/cordis.patch.yml",
+    "sdkTransport": "stdio JSON-RPC",
+    "provider": "karval-qualification/fixture",
+    "modelVisibleTools": ["karval_qualification_probe"],
+    "toolResult": "dsh-karval/qualified:nonce-19",
+    "unexpectedToolResult": "dsh-karval/qualification-refused:tool-inventory",
+    "unexpectedToolCalls": 0,
+    "versionMismatchControl": "Cordis manifest overlaid as 0.0.0 inside the sandbox; version assertion failed before session startup",
+    "network": "OS-isolated, no external network",
+    "test": "tooling/dsh-qualification/runtime.spec.ts"
+  },
+  "limits": ["No real provider, Web shell, or PostgreSQL used", "Qualification overlay only; product profile and resume are separate"]
+}

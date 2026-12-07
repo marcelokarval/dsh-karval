@@ -1,0 +1,13 @@
+{
+  "name": "@dsh-karval/api",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev:starter": "node src/starter.ts" },
+  "dependencies": {
+    "@dsh-karval/agent-runtime": "workspace:*",
+    "@dsh-karval/composition": "workspace:*",
+    "@dsh-karval/identity": "workspace:*",
+    "@dsh-karval/persistence": "workspace:*",
+    "fastify": "5.12.8"
+  }
+}

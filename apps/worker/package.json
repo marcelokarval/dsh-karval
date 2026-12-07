@@ -1,0 +1,10 @@
+{
+  "name": "@dsh-karval/worker",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node src/index.ts" },
+  "dependencies": {
+    "@dsh-karval/composition": "workspace:*",
+    "@dsh-karval/agent-runtime": "workspace:*"
+  }
+}

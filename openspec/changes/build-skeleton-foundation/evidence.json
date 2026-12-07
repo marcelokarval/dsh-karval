@@ -1,0 +1,128 @@
+{
+  "candidate": "f2678318635a04f49ab6085c7c818f85e4260ac64e3457f415ecf3d48dd5e5db",
+  "tasks": [
+    {
+      "id": "1.9",
+      "plan": "1.9",
+      "red": {
+        "command": "node ./node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=1 tooling/dsh-qualification/runtime.spec.ts (Node 24.23.0 em Bubblewrap sem rede)",
+        "outcome": "expected_failure",
+        "details": "Antes da fixture, os dois testes pararam em ENOENT no overlay obrigatório. Em controle separado, o manifesto Cordis sintético 0.0.0 foi recusado na asserção de versão antes da sessão."
+      },
+      "green": {
+        "command": "node ./node_modules/vitest/vitest.mjs run --no-cache --maxWorkers=1 tooling/dsh-qualification/runtime.spec.ts (Node 24.23.0 em Bubblewrap sem rede)",
+        "outcome": "passed",
+        "details": "Dois testes passaram novamente no candidato integrado, com o lockfile atual. A revisão histórica passou por 2/2 no digest 2d9ef2f135b21ecde35521a72df8c9e838d5cc2ef7e4039379cdb251d15b8721 (sessão ses_daf069ba5ffer4487OllIvf7V3), antes da expansão do workspace."
+      },
+      "rule_scenarios": [
+        {"rule": "BR-SK-RUNTIME", "scenario": "AC-SK-RUNTIME-PIN", "proof": "policy_test"}
+      ]
+    },
+    {
+      "id": "1.1", "plan": "1.1",
+      "red": {"command": "vitest run packages/composition/tests/profile.spec.ts", "outcome": "expected_failure", "details": "A suíte não encontrou o ponto de entrada do compositor."},
+      "green": {"command": "vitest run packages/composition/tests/profile.spec.ts", "outcome": "passed", "details": "5/5; três inventários, dependência ausente, ID duplicado, ciclo, montagem e rollback/desmonte Cordis."},
+      "rule_scenarios": [
+        {"rule": "BR-SK-COMP", "scenario": "AC-SK-COMP-VALID", "proof": "policy_test"},
+        {"rule": "BR-SK-COMP", "scenario": "AC-SK-COMP-MISSING", "proof": "policy_test"},
+        {"rule": "BR-SK-COMP", "scenario": "AC-SK-COMP-DETACH", "proof": "policy_test"},
+        {"rule": "BR-SK-COMP", "scenario": "AC-SK-COMP-INVALID", "proof": "policy_test"},
+        {"rule": "BR-SK-COMP", "scenario": "AC-SK-COMP-CORDIS-BOOT", "proof": "policy_test"}
+      ]
+    },
+    {
+      "id": "2.1", "plan": "2.1",
+      "red": {"command": "vitest run tooling/workspace.spec.ts", "outcome": "expected_failure", "details": "Os manifests de API e persistência ainda não existiam."},
+      "green": {"command": "vitest run tooling/workspace.spec.ts; corepack pnpm install --ignore-scripts --frozen-lockfile; corepack pnpm peers check", "outcome": "passed", "details": "2/2; 14 projetos, SHA-256 do lockfile 0ce7a9c1483402f58c47dc3570642128f12f11fc997565cc147cedd1bc9d9f2a preservado; peers compatíveis."}
+    },
+    {
+      "id": "1.2", "plan": "1.2",
+      "red": {"command": "vitest run apps/api/tests/identity.spec.ts", "outcome": "expected_failure", "details": "O pacote de persistência ainda não tinha ponto de entrada."},
+      "green": {"command": "vitest run apps/api/tests/identity.spec.ts", "outcome": "passed", "details": "2/2 com PostgreSQL real: login, perfil, logout, escopo e rejeição de escrita com origem externa."},
+      "rule_scenarios": [
+        {"rule": "BR-SK-IDENTITY", "scenario": "AC-SK-IDENTITY-ALLOW", "proof": "policy_test"},
+        {"rule": "BR-SK-IDENTITY", "scenario": "AC-SK-IDENTITY-DENY", "proof": "policy_test"}
+      ]
+    },
+    {
+      "id": "1.3", "plan": "1.3",
+      "red": {"command": "vitest run packages/agent-runtime/tests", "outcome": "expected_failure", "details": "O adaptador não existia; na remediação R3 a retomada sem histórico falhou no DSH quando o estado legado indicava started=true."},
+      "green": {"command": "vitest run --no-cache --maxWorkers=1 --exclude 'tests/e2e/**'; node apps/worker/src/index.ts (argumentos sintéticos); playwright test", "outcome": "passed", "details": "25/25 na suíte completa. O Worker retoma o mesmo ID antes e após interrupção de admissão, recusa perda de histórico confirmado e preserva uma ocorrência da entrada interrompida. Migration 002 aplicada sobre schema 001 pelo starter e conferida via Worker."},
+      "rule_scenarios": [
+        {"rule": "BR-SK-RUNTIME", "scenario": "AC-SK-RUNTIME-READY", "proof": "policy_test"},
+        {"rule": "BR-SK-RUNTIME", "scenario": "AC-SK-RUNTIME-EXTRA", "proof": "policy_test"},
+        {"rule": "BR-SK-RUNTIME", "scenario": "AC-SK-RUNTIME-WORKER-BOOT", "proof": "policy_test"},
+        {"rule": "BR-SK-RECEIPT", "scenario": "AC-SK-RECEIPT-COMMIT", "proof": "policy_test"},
+        {"rule": "BR-SK-RECEIPT", "scenario": "AC-SK-RECEIPT-STALE", "proof": "policy_test"},
+        {"rule": "BR-SK-RECEIPT", "scenario": "AC-SK-RECEIPT-REPLAY", "proof": "policy_test"},
+        {"rule": "BR-SK-RECEIPT", "scenario": "AC-SK-RECEIPT-QUEUED", "proof": "policy_test"}
+      ]
+    },
+    {
+      "id": "1.4", "plan": "1.4",
+      "red": {"command": "vitest run packages/web-shell/tests/shell.spec.tsx; playwright test tests/e2e/starter.spec.ts", "outcome": "expected_failure", "details": "O shell e a fixture de boot ainda não existiam. Na remediação R1/R2, o Chrome não mostrou rejeição definitiva de conflito nem o recibo da edição cuja resposta foi perdida."},
+      "green": {"command": "vitest run packages/web-shell/tests/shell.spec.tsx; playwright test", "outcome": "passed", "details": "1/1 no shell e 9/9 na suíte completa no Chrome. Rejeição definitiva libera leitura; incerteza sem recibo bloqueia reenvio; perda de resposta recupera o recibo original; repetição manual mantém a mesma chave e dados. Build Vite aprovado."},
+      "rule_scenarios": [
+        {"rule": "BR-SK-WEB", "scenario": "AC-SK-WEB-EMPTY", "proof": "policy_test"},
+        {"rule": "BR-SK-WEB", "scenario": "AC-SK-WEB-RECEIPT", "proof": "policy_test"},
+        {"rule": "BR-SK-WEB", "scenario": "AC-SK-WEB-MANUAL", "proof": "policy_test"}
+      ]
+    },
+    {
+      "id": "1.5", "plan": "1.5",
+      "red": {"command": "vitest run packages/private-files/tests", "outcome": "expected_failure", "details": "A entrada do serviço de arquivos ainda não existia."},
+      "green": {"command": "vitest run packages/private-files/tests; playwright test tests/e2e/skeleton.spec.ts", "outcome": "passed", "details": "2/2; bytes privados lidos apenas no espaço, formato e limite verificados, e upload recusado sem criar referência ou job."},
+      "rule_scenarios": [
+        {"rule": "BR-SK-OPTIONAL", "scenario": "AC-SK-OPTIONAL-FILE", "proof": "policy_test"},
+        {"rule": "BR-SK-OPTIONAL", "scenario": "AC-SK-OPTIONAL-REJECT", "proof": "policy_test"}
+      ]
+    },
+    {
+      "id": "2.2", "plan": "2.2",
+      "red": {"command": "vitest run packages/jobs/tests", "outcome": "expected_failure", "details": "A entrada do serviço de jobs ainda não existia."},
+      "green": {"command": "vitest run packages/jobs/tests", "outcome": "passed", "details": "2/2; efeito existente reconciliado sem repetição; recuperação sem recibo mantém a chave da operação."},
+      "rule_scenarios": [
+        {"rule": "BR-SK-JOBS", "scenario": "AC-SK-OPTIONAL-JOB", "proof": "policy_test"},
+        {"rule": "BR-SK-JOBS", "scenario": "AC-SK-JOBS-NO-RECEIPT", "proof": "policy_test"}
+      ]
+    },
+    {
+      "id": "2.3", "plan": "2.3",
+      "red": {"command": "vitest run packages/review/tests", "outcome": "expected_failure", "details": "A entrada do serviço de revisão ainda não existia."},
+      "green": {"command": "vitest run packages/review/tests", "outcome": "passed", "details": "2/2; aprovação ligada à revisão atual e recibo, conflitos e escopo, com alterações reais em tabela de fixture."},
+      "rule_scenarios": [
+        {"rule": "BR-SK-REVIEW", "scenario": "AC-SK-OPTIONAL-REVIEW", "proof": "policy_test"},
+        {"rule": "BR-SK-REVIEW", "scenario": "AC-SK-REVIEW-ALLOW", "proof": "policy_test"}
+      ]
+    },
+    {
+      "id": "2.4", "plan": "2.4",
+      "red": {"command": "vitest run packages/notifications/tests", "outcome": "expected_failure", "details": "A entrada do serviço de notificações ainda não existia."},
+      "green": {"command": "vitest run packages/notifications/tests; playwright test tests/e2e/skeleton.spec.ts", "outcome": "passed", "details": "1/1 de confirmação e escopo; no navegador, rota disponível em registros e ausente em notas."},
+      "rule_scenarios": [
+        {"rule": "BR-SK-NOTIFICATIONS", "scenario": "AC-SK-NOTIFICATIONS-ALLOW", "proof": "policy_test"},
+        {"rule": "BR-SK-NOTIFICATIONS", "scenario": "AC-SK-NOTIFICATIONS-DENY", "proof": "policy_test"}
+      ]
+    },
+    {
+      "id": "1.8", "plan": "1.8",
+      "red": {"command": "playwright test tests/e2e/skeleton.spec.ts", "outcome": "expected_failure", "details": "A montagem das duas fixtures ainda não existia."},
+      "green": {"command": "playwright test tests/e2e/skeleton.spec.ts", "outcome": "passed", "details": "2/2 no Chrome: troca e reativação de módulos, mesmo objeto e revisão lidos na UI e pela tool, isolamento e opcionais ligados pela fixture de registros."},
+      "rule_scenarios": [
+        {"rule": "BR-SK-REUSE", "scenario": "AC-SK-REUSE-SWITCH", "proof": "policy_test"},
+        {"rule": "BR-SK-REUSE", "scenario": "AC-SK-REUSE-ABSENT", "proof": "policy_test"},
+        {"rule": "BR-SK-REUSE", "scenario": "AC-SK-REUSE-SHARED-OBJECT", "proof": "policy_test"}
+      ]
+    }
+  ],
+  "structural": {
+    "command": "openspec validate build-skeleton-foundation --strict; bridge_guard.py planning e candidate; git diff --check; tsc --project tsconfig.base.json",
+    "result": "pass"
+  },
+  "review": {
+    "reviewer": "general · ses_dae6f6e3cffeEuEP3RO40dpvCt · revisão sucessora R1–R3 após revisão integrada ses_dae7eacedffeZ6wUUrnQoHDfUQ; 6/6 provas independentes do Worker e de recibos",
+    "status": "pass",
+    "candidate": "f2678318635a04f49ab6085c7c818f85e4260ac64e3457f415ecf3d48dd5e5db"
+  },
+  "unresolved": []
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: karval-fixture-model
+      name: ./probe-model.ts

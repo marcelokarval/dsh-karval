@@ -2,7 +2,7 @@
 
 Base Web modular para construir produtos com um agente integrado, sobre [DeepSeek Harness][dsh] e [Cordis][cordis]. A interface e o agente operam sobre os mesmos objetos do produto. O domínio define quais operações existem, quem pode executá-las e o que foi efetivamente alterado.
 
-**Estado:** projeto em fundação documental. O recorte arquitetural está definido; ainda não há aplicação executável.
+**Estado:** skeleton executável em desenvolvimento local. Consulte o guia de execução e o OpenSpec para o estado da validação.
 
 ## O que estamos construindo
 
@@ -12,12 +12,13 @@ Base Web modular para construir produtos com um agente integrado, sobre [DeepSee
 
 O Web Starter é o ponto de partida para produtos completos. Os níveis menores também podem servir a workers e integrações. A hospedagem é separada: [dshcloud][dshcloud] é uma referência para operar instâncias isoladas.
 
-Vamos usar dois domínios para testar a separação: **genealogia**, da certidão ao vínculo confirmado, e **mesa de mercado**, do desenho criado pela IA à releitura da âncora editada pelo trader.
+O aceite do skeleton usa fixtures neutras para demonstrar a troca de módulos e uma ação compartilhada entre agente e interface. **Genealogia** e **mesa de mercado** são produtos posteriores, não dependências da entrega.
 
 ## Onde começar
 
 | Preciso de… | Consulte |
 | --- | --- |
+| Iniciar a API, a Web ou o Worker e executar as provas | [Execução local](docs/guides/run-skeleton.md) |
 | Entender o recorte, os limites e as provas de reuso | [Arquitetura do skeleton](docs/architecture/skeleton.md) |
 | Saber onde documentar uma decisão ou escrever uma spec | [Guia de documentação e especificações](docs/README.md) |
 | Abrir issue, criar commit, preparar PR ou integrar uma mudança | [Contribuição](CONTRIBUTING.md) |

@@ -1,0 +1,17 @@
+- id: llm-deepseek
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: persistent-bash
+  disabled: true
+- id: persistent-pwsh
+  disabled: true
+- id: sandbox-policy
+  config:
+    mode: read-only
+    workspaceRoot: !!js process.cwd()
+- insert:
+    - id: karval-qualification
+      name: ./fixture-tool.ts
+      config:
+        extraTool: false
