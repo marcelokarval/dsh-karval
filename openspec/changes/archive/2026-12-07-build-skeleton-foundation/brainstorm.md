@@ -6,7 +6,7 @@
 
 - O produto nasce no nível Web: login, perfil, sidebar, header, área principal e painel de agente. Os níveis Cordis e Worker DSH também devem ser consumíveis isoladamente. Se o produto só precisa de processamento, montar o Web inteiro seria acoplamento desnecessário.
 - Interface e agente atuam sobre o mesmo objeto de domínio. Se o usuário move uma âncora depois que a IA a leu, uma gravação sobre a versão antiga não pode mover silenciosamente a nova âncora. Se a versão continua atual e a edição é autorizada, a operação pode ser aplicada sem impor aprovação manual a toda mudança.
-- Genealogia e mesa de mercado são controles de reuso. Certidão e vínculo testam evidência e revisão; candles e desenho testam edição nos dois sentidos. Nenhum domínio entra no núcleo. A decisão está documentada em [recorte do skeleton](../../../docs/architecture/skeleton.md).
+- Genealogia e mesa de mercado são controles de reuso. Certidão e vínculo testam evidência e revisão; candles e desenho testam edição nos dois sentidos. Nenhum domínio entra no núcleo. A decisão está documentada em [recorte do skeleton](../../../../docs/architecture/skeleton.md).
 
 ## Alternativas
 

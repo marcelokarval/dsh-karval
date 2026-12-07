@@ -2,7 +2,7 @@
 
 Base Web modular para construir produtos com um agente integrado, sobre [DeepSeek Harness][dsh] e [Cordis][cordis]. A interface e o agente operam sobre os mesmos objetos do produto. O domínio define quais operações existem, quem pode executá-las e o que foi efetivamente alterado.
 
-**Estado:** skeleton executável em desenvolvimento local. Consulte o guia de execução e o OpenSpec para o estado da validação.
+**Estado:** skeleton integrado em `main`, com execução e provas locais. Consulte o guia de execução e as especificações vigentes no OpenSpec.
 
 ## O que estamos construindo
 

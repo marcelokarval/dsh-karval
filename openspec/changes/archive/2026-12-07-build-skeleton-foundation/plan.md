@@ -5,7 +5,7 @@ Bridge rule contract: 1
 
 **Goal:** entregar os três níveis do skeleton e provar reuso do Web Starter com fixtures neutras, antes de construir produtos.
 
-**Architecture:** composição Cordis explícita, shell próprio, DSH supervisionado pelo SDK e PostgreSQL sob autoridade do produto. O [desenho](design.md), o [catálogo](../../../docs/architecture/packages.md) e as [specs](specs/) governam o plano. TypeScript/pnpm, React/Vite, Fastify e Better Auth são escolhas propostas.
+**Architecture:** composição Cordis explícita, shell próprio, DSH supervisionado pelo SDK e PostgreSQL sob autoridade do produto. O [desenho](design.md), o [catálogo](../../../../docs/architecture/packages.md) e as [specs](specs/) governam o plano. TypeScript/pnpm, React/Vite, Fastify e Better Auth são escolhas propostas.
 
 **Skill mapping and observed invocation:** `superpowers:brainstorming` → `brainstorming`; `superpowers:writing-plans` → `writing-plans`; ambas invocadas na sessão OpenCode. `openspec-propose` orientou o fluxo no schema `superpowers-bridge` v2. A aplicação e a verificação local da `1.9` usaram `openspec-apply-change`, `test-driven-development` e `verification-before-completion`; `requesting-code-review` e `receiving-code-review` orientaram a revisão independente e a incorporação do veredito.
 

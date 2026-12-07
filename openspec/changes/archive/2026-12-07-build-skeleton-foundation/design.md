@@ -1,6 +1,6 @@
 ## Context
 
-O repositório tem apenas fundação documental. Este desenho concretiza a [direção acordada](../../../docs/architecture/skeleton.md) e a [exploração](brainstorm.md) sem promover comportamento proposto a implementado.
+O repositório tem apenas fundação documental. Este desenho concretiza a [direção acordada](../../../../docs/architecture/skeleton.md) e a [exploração](brainstorm.md) sem promover comportamento proposto a implementado.
 
 ## Goals / Non-Goals
 
@@ -12,7 +12,7 @@ O repositório tem apenas fundação documental. Este desenho concretiza a [dire
 
 ### D1. Composições e pacotes
 
-Proposta: monorepo TypeScript, pnpm, Node 24 compatível com o DSH fixado, Fastify, React/Vite, PostgreSQL e Better Auth para sessão de produto. Aplicações são pontos de montagem; bibliotecas não dependem delas. O [catálogo de pacotes](../../../docs/architecture/packages.md) é o mapa de dependências. `resolveComposition(profile, selectedModules)` ordena o núcleo declarado do perfil e os módulos selecionados; não acrescenta dependência de módulo omitida. Rejeita ID duplicado, ciclo e dependência ausente antes de registrar contribuições. `mountComposition(ctx, resolved)` monta em ordem, limpa em ordem inversa e não apaga armazenamento. Resolver inventário e observar boot são provas diferentes.
+Proposta: monorepo TypeScript, pnpm, Node 24 compatível com o DSH fixado, Fastify, React/Vite, PostgreSQL e Better Auth para sessão de produto. Aplicações são pontos de montagem; bibliotecas não dependem delas. O [catálogo de pacotes](../../../../docs/architecture/packages.md) é o mapa de dependências. `resolveComposition(profile, selectedModules)` ordena o núcleo declarado do perfil e os módulos selecionados; não acrescenta dependência de módulo omitida. Rejeita ID duplicado, ciclo e dependência ausente antes de registrar contribuições. `mountComposition(ctx, resolved)` monta em ordem, limpa em ordem inversa e não apaga armazenamento. Resolver inventário e observar boot são provas diferentes.
 
 Antes do compositor, homologar o launcher, o SDK e a versão resolvida de Cordis num bundle de qualificação com modelo roteirizado, sem autenticação de produto, banco ou Web. Registrar versão, compatibilidade Node e inventário observado. A qualificação pode usar somente a instalação normal e os recursos de teste autorizados; uma falha devolve diagnóstico antes de fixar dependências em consumidores.
 
@@ -22,7 +22,7 @@ O servidor de produto resolve usuário, sessão e associação ao espaço. Sess�
 
 ### D3. DSH e ações de domínio
 
-Usar o launcher oficial com bundle próprio; consultar o [inventário upstream](../../../docs/architecture/packages.md#composição-dsh). O SDK de referência não expõe cancelamento por sessão e emite eventos de todas as sessões do processo. Na primeira fatia, o supervisor mantém um único processo por sessão ativa, com limite de concorrência, saída de eventos filtrada e encerramento supervisionado do processo para cancelamento. Reconcilia efeitos que já possam ter sido gravados antes de declarar o resultado. O vínculo persistido com o espaço e o mesmo armazenamento de sessão permitem retomar o ID original; não reenviar automaticamente a última mensagem. API e tools chamam os mesmos serviços de domínio. O subprocesso usa uma credencial efêmera e vinculada à execução para chamar a API interna por loopback, sem credenciais de banco. Para cada chamada, a API resolve o vínculo e revalida a permissão. Cada mutação recebe revisão esperada e chave de idempotência com escopo de ator/espaço; a mesma chave com outro conteúdo é conflito. Só um recibo de domínio confirmado atualiza a projeção Web; eventos de sessão e de jobs são evidências de execução, não de efeito de negócio.
+Usar o launcher oficial com bundle próprio; consultar o [inventário upstream](../../../../docs/architecture/packages.md#composição-dsh). O SDK de referência não expõe cancelamento por sessão e emite eventos de todas as sessões do processo. Na primeira fatia, o supervisor mantém um único processo por sessão ativa, com limite de concorrência, saída de eventos filtrada e encerramento supervisionado do processo para cancelamento. Reconcilia efeitos que já possam ter sido gravados antes de declarar o resultado. O vínculo persistido com o espaço e o mesmo armazenamento de sessão permitem retomar o ID original; não reenviar automaticamente a última mensagem. API e tools chamam os mesmos serviços de domínio. O subprocesso usa uma credencial efêmera e vinculada à execução para chamar a API interna por loopback, sem credenciais de banco. Para cada chamada, a API resolve o vínculo e revalida a permissão. Cada mutação recebe revisão esperada e chave de idempotência com escopo de ator/espaço; a mesma chave com outro conteúdo é conflito. Só um recibo de domínio confirmado atualiza a projeção Web; eventos de sessão e de jobs são evidências de execução, não de efeito de negócio.
 
 A tentativa inicial registrada no PostgreSQL não confirma que o SDK criou histórico. Depois de interrupção, o Worker consulta a retomada oficial sob o lock da sessão. Retoma histórico existente pelo mesmo ID. Se o SDK confirmar ausência e nunca houve histórico confirmado, a próxima entrada explícita pode iniciar a sessão com esse ID; outros erros preservam o vínculo e impedem recriação. O Worker nunca reenvia o prompt interrompido.
 
@@ -62,4 +62,4 @@ Greenfield, sem dados anteriores. Aplicar migrations no banco de prova antes de 
 
 ## Verification
 
-- **Pin executável — 1.9:** o [ensaio local](../../../tooling/dsh-qualification/compatibility.json) comprovou launcher/SDK `0.2.3-alpha.3`, Cordis `4.2.0-alpha.2`, `initialize` e a tool roteirizada sem chave real. A [revisão independente](evidence.json) confirmou a qualificação. Retomada e autoridade de domínio ficam na 1.3.
+- **Pin executável — 1.9:** o [ensaio local](../../../../tooling/dsh-qualification/compatibility.json) comprovou launcher/SDK `0.2.3-alpha.3`, Cordis `4.2.0-alpha.2`, `initialize` e a tool roteirizada sem chave real. A [revisão independente](evidence.json) confirmou a qualificação. Retomada e autoridade de domínio ficam na 1.3.
