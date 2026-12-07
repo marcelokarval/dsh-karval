@@ -1,6 +1,6 @@
 # Como um produto entra no skeleton
 
-A estrutura está no [catálogo](../architecture/packages.md); os comandos estão no [guia de execução local](run-skeleton.md). Os cenários de aceite ficam na [mudança OpenSpec](../../openspec/changes/build-skeleton-foundation/proposal.md).
+A estrutura está no [catálogo](../architecture/packages.md); os comandos estão no [guia de execução local](run-skeleton.md). Os cenários de aceite vigentes estão nas [especificações OpenSpec](../../openspec/specs/).
 
 1. Escolha a composição: Cordis para serviços modulares; Worker DSH para execução de agentes; Web Starter para interface com conta, espaço e agente.
 2. Declare no manifesto as páginas, serviços e tools do domínio e os pacotes opcionais consumidos. O shell não precisa saber o que uma certidão ou uma âncora de preço significa.

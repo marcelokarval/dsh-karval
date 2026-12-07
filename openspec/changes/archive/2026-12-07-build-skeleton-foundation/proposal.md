@@ -29,4 +29,4 @@ Nenhuma; não há especificações principais vigentes.
 
 ## Impact
 
-Novo workspace de aplicação em `apps/` e `packages/`, persistência PostgreSQL, runtime DSH versionado, fixtures e testes Web. O catálogo planejado está em [docs/architecture/packages.md](../../../docs/architecture/packages.md). Ficam fora os módulos de genealogia e trading (mesmo sintéticos), corretora real, ordens, OCR/GEDCOM, publicação de código pelo agente de produção e operação dshcloud.
+Novo workspace de aplicação em `apps/` e `packages/`, persistência PostgreSQL, runtime DSH versionado, fixtures e testes Web. O catálogo planejado está em [docs/architecture/packages.md](../../../../docs/architecture/packages.md). Ficam fora os módulos de genealogia e trading (mesmo sintéticos), corretora real, ordens, OCR/GEDCOM, publicação de código pelo agente de produção e operação dshcloud.

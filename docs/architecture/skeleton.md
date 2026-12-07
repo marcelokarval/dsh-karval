@@ -1,6 +1,6 @@
 # Recorte do skeleton
 
-**Estado:** composições implementadas para execução local, com provas sintéticas. O estado do aceite está no [OpenSpec](../../openspec/changes/build-skeleton-foundation/tasks.md).
+**Estado:** composições integradas em `main` para execução local, com provas sintéticas. O aceite está no [OpenSpec arquivado](../../openspec/changes/archive/2026-12-07-build-skeleton-foundation/verify.md).
 
 Consulte o [catálogo de pacotes](packages.md), o [guia de extensão](../guides/extend-skeleton.md) e o [guia de execução](../guides/run-skeleton.md).
 

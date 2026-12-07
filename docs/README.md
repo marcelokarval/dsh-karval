@@ -8,10 +8,12 @@
 | [Executar o skeleton](guides/run-skeleton.md) | Dependências, execução local, banco de desenvolvimento e provas. |
 | [Guia para estender o skeleton](guides/extend-skeleton.md) | Como ligar um módulo ao shell e ao agente. |
 | [Configuração OpenSpec](../openspec/config.yaml) | Contexto e schema do projeto. |
-| [`openspec/specs/`](../openspec/specs/) | Especificações principais por capacidade. Em branco no bootstrap; passam a registrar contratos vigentes à medida que as mudanças são verificadas e promovidas pelo fluxo autorizado. |
+| [`openspec/specs/`](../openspec/specs/) | Contratos vigentes de composição, Worker DSH, Web Starter, opcionais e prova de reuso. |
 | `openspec/changes/<nome>/` | Mudanças propostas: requisitos e cenários em specs delta, decisões em `design.md`, tarefas canônicas em `tasks.md` e seus contratos em `plan.md`, conforme o schema efetivo. |
 | `openspec/changes/archive/` | Histórico de mudanças arquivadas pelo fluxo OpenSpec. O arquivamento tem autorização própria. |
 | [Contribuição](../CONTRIBUTING.md) | Fluxo de issue, commit, PR, revisão e merge. |
+
+A [verificação da fundação](../openspec/changes/archive/2026-12-07-build-skeleton-foundation/verify.md) é o registro histórico do candidato integrado pelo [PR #2](https://github.com/marcelokarval/dsh-karval/pull/2). O digest nesse relatório identifica a revisão feita no checkout de origem antes do commit e do arquivamento.
 
 ## Como escrever uma mudança
 
