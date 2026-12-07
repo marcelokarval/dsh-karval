@@ -1,0 +1,7 @@
+{
+  "name": "@dsh-karval/persistence",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": { "pg": "8.23.1" }
+}

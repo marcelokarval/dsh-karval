@@ -1,0 +1,15 @@
+- id: tool-fs
+  disabled: true
+- id: persistent-bash
+  disabled: true
+- id: persistent-pwsh
+  disabled: true
+- id: sandbox-policy
+  config:
+    mode: read-only
+    workspaceRoot: !!js process.cwd()
+- id: llm-deepseek
+  disabled: !!js 'Boolean(process.env.DEEPSEEK_API_KEY) === false'
+- insert:
+    - id: karval-product-tools
+      name: ./src/tool-plugin.ts
